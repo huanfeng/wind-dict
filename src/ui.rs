@@ -6347,7 +6347,9 @@ mod tests {
             "视口底边不该越出栏底"
         );
 
-        let (_, 最大滚动) = tree.scroll_range(列表).expect("scroll_area 应是滚动容器");
+        let (_, 最大滚动) = tree
+            .scroll_range(列表, windui::spec::Axis::Vertical)
+            .expect("scroll_area 应是滚动容器");
         assert_eq!(
             最大滚动,
             行高 * 行数 - (栏高 - 头部高),
@@ -6414,7 +6416,9 @@ mod tests {
         assert_eq!(绝对底边(&tree, 滚动区), 窗口高, "视口底边不该越出窗口");
 
         // 滚到底：末块的底边正好落在窗口内，一像素也不该被裁到窗外。
-        let (_, 最大滚动) = tree.scroll_range(滚动区).expect("scroll_area 应是滚动容器");
+        let (_, 最大滚动) = tree
+            .scroll_range(滚动区, windui::spec::Axis::Vertical)
+            .expect("scroll_area 应是滚动容器");
         assert_eq!(
             最大滚动,
             块高 * 块数 - (窗口高 - 页头高),
