@@ -8,7 +8,7 @@ license = "MIT"
 [dependencies]
 # GUI。依赖 windui 的「后台工具」能力（全局热键、EventCtx 显隐窗口、关闭拦截转隐藏、
 # 启动即隐藏），见 docs/adr/0004。按版本号依赖；临时联调本地 windui 的做法见 wind-ui-rust/AGENTS.md。
-windui = "0.37"
+windui = "0.39"
 
 # 词库与用户数据。bundled 编入 SQLite 自身，免去用户装 DLL。
 # 二进制因此 +~1.5MB——相对 windui 的极简理念是笔真实开销，见 docs/adr/0006。
